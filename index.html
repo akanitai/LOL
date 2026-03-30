@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yorick Mono & Carreira - Tainara</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://unpkg.com/vue-router@4"></script>
+    
+    <style>
+        :root {
+            --bg: #0d0221;
+            --neon-blue: #00f0ff;
+            --neon-pink: #ff00e0;
+            --neon-purple: #9d00ff;
+            --card-bg: #16043a;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: #e0def4;
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            background: rgba(0,0,0,0.8);
+            padding: 1.5rem;
+            border-bottom: 2px solid var(--neon-purple);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: var(--neon-blue);
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .router-link-active {
+            color: var(--neon-pink) !important;
+            text-shadow: 0 0 10px var(--neon-pink);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 2px solid var(--neon-purple);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 0 30px rgba(157, 0, 255, 0.2);
+        }
+
+        h1 { color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue); text-align: center; }
+        h2 { color: var(--neon-pink); border-bottom: 1px solid #333; padding-bottom: 10px; margin-top: 30px; }
+
+        .champion-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .champ-item {
+            background: rgba(0, 240, 255, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--neon-blue);
+        }
+
+        .champ-item strong { color: var(--neon-blue); display: block; margin-bottom: 5px; }
+
+        .about-section {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px dashed var(--neon-purple);
+        }
+
+        .btn-wiki {
+            display: block;
+            text-align: center;
+            background: transparent;
+            border: 2px solid var(--neon-pink);
+            color: var(--neon-pink);
+            padding: 15px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 10px;
+            margin-top: 20px;
+            transition: 0.4s;
+            text-transform: uppercase;
+        }
+
+        .btn-wiki:hover {
+            background: var(--neon-pink);
+            color: white;
+            box-shadow: 0 0 20px var(--neon-pink);
+        }
+
+        .highlight-text { color: var(--neon-blue); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div id="app">
+        <nav>
+            <router-link to="/">Início: LoL & Carreira</router-link>
+            <router-link to="/detalhes">Estatísticas Wiki</router-link>
+        </nav>
+
+        <div class="container">
+            <router-view></router-view>
+        </div>
+    </div>
+
+    <script>
+        const Home = { 
+            template: `
+                <div class="card">
+                    <h1>Mestres da Top Lane</h1>
+                    
+                    <section>
+                        <h2>Principais Campeões e Estratégias</h2>
+                        <div class="champion-grid">
+                            <div class="champ-item">
+                                <strong>Yorick</strong>
+                                Rota de pressão constante. Foco total em <span class="highlight-text">Split Push</span> e destruição de estruturas com a Donzela.
+                            </div>
+                            <div class="champ-item">
+                                <strong>Illaoi</strong>
+                                Rota de dominação territorial. Foco em <span class="highlight-text">Luta (Teamfight)</span> em áreas fechadas com seus tentáculos.
+                            </div>
+                            <div class="champ-item">
+                                <strong>Renekton</strong>
+                                Rota agressiva de early game. Foco em <span class="highlight-text">Luta</span> e flancos para explodir alvos frágeis.
+                            </div>
+                            <div class="champ-item">
+                                <strong>Kled</strong>
+                                Rota de duelos intensos. Foco misto, excelente para <span class="highlight-text">Split</span> e iniciações globais com a ultimate.
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="about-section">
+                        <h2>Trajetória: Da Farmácia ao Topo do Brasil</h2>
+                        <p><strong>Quando tinha 25 anos e recém havia me formado em Farmácia</strong>, decidi que era hora de buscar o que realmente me trazia felicidade profissional.</p>
+                        <p>Larguei a carreira na saúde para me dedicar ao competitivo. Nessa jornada, alcancei um feito histórico: cheguei a ser a <span class="highlight-text">Top 1 Yorick do Brasil</span>, acumulando mais de <span class="highlight-text">1 milhão de maestria</span> com o campeão.</p>
+                        <p>Essa determinação que me levou ao topo do ranking nacional é a mesma que hoje aplico na minha transição para a tecnologia.</p>
+                    </section>
+                </div>
+            ` 
+        };
+
+        const WikiPage = { 
+            template: `
+                <div class="card">
+                    <h1>Histórico Competitivo</h1>
+                    <p>Meu desempenho e participação em campeonatos oficiais estão registrados na Leaguepedia.</p>
+                    <p>Essa página documenta minha evolução como jogadora e o sucesso da minha transição de carreira.</p>
+                    
+                    <a href="https://lol.fandom.com/wiki/FiodoCabelo" target="_blank" class="btn-wiki">
+                        Ver Perfil na Leaguepedia (FiodoCabelo)
+                    </a>
+                </div>
+            ` 
+        };
+
+        const router = VueRouter.createRouter({
+            history: VueRouter.createWebHashHistory(),
+            routes: [
+                { path: '/', component: Home },
+                { path: '/detalhes', component: WikiPage }
+            ]
+        });
+
+        const app = Vue.createApp({});
+        app.use(router);
+        app.mount('#app');
+    </script>
+</body>
+</html>
